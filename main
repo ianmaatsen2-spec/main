@@ -1,4 +1,19 @@
+import asyncio
+import logging
+import os
+import re
+import sqlite3
 
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import Command, CommandStart
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    Message,
+)
 # Токен берётся из переменной окружения BOT_TOKEN, в коде его не храним
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 # ID группы администрации (отрицательное число). Узнать: напишите /id в группе
